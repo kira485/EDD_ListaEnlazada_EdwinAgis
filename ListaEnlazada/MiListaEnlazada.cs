@@ -123,5 +123,57 @@ namespace ListaEnlazada.Logica
             }
             return act;
         }
+
+        //Commit 3: análisis numérico
+        public bool EsPar(int num)
+        {
+            return num % 2 == 0;
+        }
+
+        public bool EsPrimo(int num)
+        {
+            if (num < 2) return false;
+            if (num == 2) return true;
+            if (num % 2 == 0) return false;
+
+            for (int i = 3; (long)i * i <= num; i += 2)
+            {
+                if (num % i == 0)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo act = _inicio;
+            while (act != null)
+            {
+                if (EsPar(act.Dato))
+                {
+                    pares.Agregar(act.Dato);
+                }
+                act = act.Siguiente;
+            }
+            return pares;
+        }
+
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo act = _inicio;
+            while (act != null)
+            {
+                if (EsPrimo(act.Dato))
+                {
+                    primos.Agregar(act.Dato);
+                }
+                act = act.Siguiente;
+            }
+            return primos;
+        }
     }
 }
