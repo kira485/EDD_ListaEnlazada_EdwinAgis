@@ -58,15 +58,17 @@ namespace ListaEnlazada.Logica
             }
             _cant++;
         }
-        public void Eliminar(int posic)
+
+        //Elimina por posición. Devuelve true si se eliminó, false si la posición no existe
+        public bool Eliminar(int posic)
         {
             if (vacia)
             {
-                throw new Exception("La lista está vacía");
+                return false;
             }
             if (posic < 0 || posic >= _cant)
             {
-                throw new Exception("Posición fuera de rango");
+                return false;
             }
 
             if (posic == 0)
@@ -88,6 +90,7 @@ namespace ListaEnlazada.Logica
                 }
             }
             _cant--;
+            return true;
         }
 
         public override string ToString()
@@ -124,7 +127,7 @@ namespace ListaEnlazada.Logica
             return act;
         }
 
-        //Commit 3: análisis numérico
+        //commit 3
         public bool EsPar(int num)
         {
             return num % 2 == 0;
@@ -174,6 +177,73 @@ namespace ListaEnlazada.Logica
                 act = act.Siguiente;
             }
             return primos;
+        }
+
+        //commit 4
+        //aca elina valor 
+        public bool EliminarValor(int val)
+        {
+            Nodo primero = null;
+            Nodo nuevo = _inicio;
+
+            while (nuevo != null)
+            {
+                if (nuevo.Dato == val)
+                {
+                    if (primero == null)
+                    {
+                        _inicio = nuevo.Siguiente;
+                    }
+                    else
+                    {
+                        primero.Siguiente = nuevo.Siguiente;
+                    }
+                    if (nuevo == _fin)
+                    {
+                        _fin = primero;
+                    }
+                    _cant--;
+                    return true;
+                }
+                primero = nuevo;
+                nuevo = nuevo.Siguiente;
+            }
+            return false;
+        }
+
+        //sdfdsf
+        public bool Cambiar(int posic, int nvoValor)
+        {
+            if (posic < 0 || posic >= _cant)
+            {
+                return false;
+            }
+            Nodo act = ObtenerNodo(posic);
+            act.Dato = nvoValor;
+            return true;
+        }
+
+
+        //vaciar list  y llenar con num aleatorios ww
+        public void Llenar(int total, int min, int max)
+        {
+            //se cambian los valores cuando el primero es mayor que el segundo 
+            if (min > max)
+            {
+                int x = min;
+                min = max;
+                max = x;
+            }
+
+            _inicio = null;
+            _fin = null;
+            _cant = 0;
+
+            Random rnd = new Random();
+            for (int i = 0; i < total; i++)
+            {
+                Agregar(rnd.Next(min, max));
+            }
         }
     }
 }
