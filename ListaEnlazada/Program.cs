@@ -122,7 +122,7 @@ public class Program
                         Stopwatch sw = Stopwatch.StartNew();
                         MiListaEnlazada pares = lista.ObtenerPares();
                         sw.Stop();
-                        AgregarLista(hist, "Pares: ", pares);
+                        AgregarLista(hist, "Pares ", pares);
                         hist.AppendLine(Tiempo(sw));
                         break;
                     }
@@ -132,10 +132,74 @@ public class Program
                         Stopwatch sw = Stopwatch.StartNew();
                         MiListaEnlazada primos = lista.ObtenerPrimos();
                         sw.Stop();
-                        AgregarLista(hist, "Primos: ", primos);
+                        AgregarLista(hist, "Primos ", primos);
                         hist.AppendLine(Tiempo(sw));
                         break;
                     }
+
+                //comit 5 creo 
+                //hasta el 11
+                case 9:
+                    //busqueda por posicion 
+                    {
+                        int val = LeerEntero("Valor a buscar: ");
+                        Stopwatch sw = Stopwatch.StartNew();
+                        int pos = lista.BusquedaSecuencial(val);
+                        sw.Stop();
+                        if (pos >= 0)
+                        {
+                            hist.AppendLine("-- El " + val + " se encontró en la posición " + pos);
+                        }
+                        else
+                        {
+                            hist.AppendLine("-- El " + val + " no se encontró en la lista");
+                        }
+                        hist.AppendLine(Tiempo(sw));
+                        break;
+                    }
+                case 10:
+                    //busqueda por posicion pero con comparaciones 
+                    {
+                        int val = LeerEntero("Valor a buscar: ");
+                        Stopwatch sw = Stopwatch.StartNew();
+                        int pos = lista.BusquedaSecuencialMejorada(val);
+                        sw.Stop();
+                        if (pos >= 0)
+                        {
+                            hist.AppendLine("-- El " + val + " se encontró en la posición " + pos);
+                        }
+                        else
+                        {
+                            hist.AppendLine("-- El " + val + " no se encontró en la lista");
+                        }
+                        hist.AppendLine("   Comparaciones realizadas: " + lista.Comp);
+                        hist.AppendLine(Tiempo(sw));
+                        break;
+                    }
+                case 11:
+                    //buscar todas las veces que sale un num
+                    {
+                        int val = LeerEntero("Valor a buscar: ");
+                        Stopwatch sw = Stopwatch.StartNew();
+                        MiListaEnlazada posiciones = lista.BuscarTodos(val);
+                        sw.Stop();
+                        if (posiciones.vacia)
+                        {
+                            hist.AppendLine("-- El " + val + " no se encontró en la lista");
+                        }
+                        else
+                        {
+                            hist.AppendLine("-- El " + val + " aparece " + posiciones.Cant + " veces");
+
+                            //  quitar como comentario cuando sean pocos registros o poner un if pa que se vea
+                            //  solo cuando sean menos de 10 o solo se muestres los primeros 10
+                            hist.AppendLine("   Posiciones: " + posiciones.ComoTexto());
+                        }
+                        hist.AppendLine(Tiempo(sw));
+                        break;
+                    }
+                //sig parte 
+
                 case 15:
                     break;
 
@@ -145,7 +209,6 @@ public class Program
                     break;
             }
         }
-
         Console.WriteLine("Saliste, adioooos");
     }
 
@@ -161,11 +224,12 @@ public class Program
         Console.WriteLine(" 6.-Llenar Aleatoriamente");
         Console.WriteLine(" 7.-Obtener Pares");
         Console.WriteLine(" 8.-Obtener Primos");
-        //9
-        //10
-        //11
-        //etc esos quien los hace?
-
+        Console.WriteLine(" 9.-Búsqueda Secuencial");
+        Console.WriteLine("10.-Búsqueda Mejorada");
+        Console.WriteLine("11.-Buscar Todos");
+        //12
+        //13
+        //14
         Console.WriteLine("15.-Salir\n");
 
     }
