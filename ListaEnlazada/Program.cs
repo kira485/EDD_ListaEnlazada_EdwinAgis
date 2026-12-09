@@ -198,7 +198,62 @@ public class Program
                         hist.AppendLine(Tiempo(sw));
                         break;
                     }
-                //sig parte 
+
+                case 12:
+                    //ordenamiento burbuja
+                    {
+                        if (lista.Cant <= 1000)
+                        {
+                            AgregarLista(hist, "Antes--Burbuja", lista);
+                        }
+                        Stopwatch sw = Stopwatch.StartNew();
+                        lista.OrdenamientoBurbuja();
+                        sw.Stop();
+                        if (lista.Cant <= 1000)
+                        {
+                            AgregarLista(hist, "Después--Burbuja", lista);
+                        }
+                        hist.AppendLine("-- Lista ordenada con Burbuja (" + lista.Cant + " elementos)");
+                        hist.AppendLine(Tiempo(sw));
+                        break;
+                    }
+                case 13:
+                    //ordenamiento seleccion
+                    {
+                        if (lista.Cant <= 1000)
+                        {
+                            AgregarLista(hist, "Antes (Selección)", lista);
+                        }
+                        Stopwatch sw = Stopwatch.StartNew();
+                        lista.OrdenamientoSeleccion();
+                        sw.Stop();
+                        if (lista.Cant <= 1000)
+                        {
+                            AgregarLista(hist, "Después (Selección)", lista);
+                        }
+                        hist.AppendLine("-- Lista ordenada con Selección (" + lista.Cant + " elementos)");
+                        hist.AppendLine(Tiempo(sw));
+                        break;
+                    }
+                case 14:
+                    //ordenamiento insercion
+                    {
+                        if (lista.Cant <= 1000)
+                        {
+                            AgregarLista(hist, "Antes (Inserción)", lista);
+                        }
+                        Stopwatch sw = Stopwatch.StartNew();
+                        lista.OrdenamientoInsercion();
+                        sw.Stop();
+                        if (lista.Cant <= 1000)
+                        {
+                            AgregarLista(hist, "Después (Inserción)", lista);
+                        }
+                        hist.AppendLine("-- Lista ordenada con Inserción (" + lista.Cant + " elementos)");
+                        hist.AppendLine(Tiempo(sw));
+                        break;
+                    }
+
 
                 case 15:
                     break;
@@ -215,7 +270,7 @@ public class Program
     private static void MostrarMenu()
     {
         Console.Clear();
-        Console.WriteLine("---LISTA ENLAZADA---");
+        Console.WriteLine("---LISTA ENLAZADA---\n");
         Console.WriteLine(" 1.-Agregar");
         Console.WriteLine(" 2.-Insertar");
         Console.WriteLine(" 3.-Eliminar");
@@ -227,9 +282,9 @@ public class Program
         Console.WriteLine(" 9.-Búsqueda Secuencial");
         Console.WriteLine("10.-Búsqueda Mejorada");
         Console.WriteLine("11.-Buscar Todos");
-        //12
-        //13
-        //14
+        Console.WriteLine("12.-Ordenamiento Burbuja");
+        Console.WriteLine("13.-Ordenamiento Selección");
+        Console.WriteLine("14.-Ordenamiento Inserción");
         Console.WriteLine("15.-Salir\n");
 
     }
@@ -256,7 +311,7 @@ public class Program
         resto = resto % 1000000000;
         long ms = resto / 1000000;
         long nano = resto % 1000000;
-        return "   Tiempo: " + min + " min-- " + seg + " s-- " + ms + " ms-- " + nano + " ns   (total: " + ns + " ns)";
+        return "   Tiempo: " + min + " min || " + seg + " s || " + ms + " ms || " + nano + " ns   (total: " + ns + " ns)";
     }
 
 
